@@ -48,6 +48,7 @@ $golang\
 $java\
 $c\
 $zig\
+$php\
 $package\
 $docker_context\
 $kubernetes\
@@ -199,8 +200,17 @@ AlmaLinux = ""
 Amazon = ""
 Alpine = ""
 Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+Manjaro = ""
 Fedora = "󰣛"
+Gentoo = "󰣨"
+Mint = "󰣭"
+Pop = ""
+Raspbian = "󰐿"
 SUSE = ""
+AOSC = ""
+Android = ""
 Windows = "󰍲"
 FreeBSD = ""
 
@@ -228,7 +238,7 @@ disabled = false
 # ==============================================================================
 
 [custom.prod_alert]
-when = '''case "$HOSTNAME" in *prod*|*prd*|*live*) exit 0;; *) exit 1;; esac'''
+when = '''case "${HOSTNAME:-$(hostname 2>/dev/null)}" in *prod*|*prd*|*live*) exit 0;; *) exit 1;; esac'''
 symbol = "🚨 PROD"
 style = "bold fg:crust bg:danger"
 format = "[](fg:danger)[$symbol]($style)[](fg:danger) "
@@ -239,7 +249,7 @@ style = "bold fg:ok bg:surface"
 format = "[](fg:surface)[$symbol]($style)[](fg:surface) "
 
 [env_var.SSH_AUTH_SOCK]
-variable = "SSH_TTY"
+variable = "SSH_AUTH_SOCK"
 symbol = "󰌆"
 style = "bold fg:warn"
 format = "[$symbol ]($style)"
@@ -322,14 +332,14 @@ modified = "!${count} "
 staged = "+${count} "
 renamed = "»${count} "
 deleted = "✘${count} "
-format = '([\[$all_status$ahead_behind\]]($style) )'
+format = '([\[ $all_status$ahead_behind\]]($style) )'
 
 [git_metrics]
 disabled = false
 added_style = "bold fg:ok"
 deleted_style = "bold fg:danger"
 only_nonzero_diffs = true
-format = '([+$added]($added_style)/[-$deleted]($deleted_style) )'
+format = '([+$added]($added_style) )([-$deleted]($deleted_style) )'
 
 # ==============================================================================
 # POLYGLOT RUNTIMES
@@ -379,6 +389,11 @@ format = "[$symbol($version(-$name) )]($style)"
 [zig]
 symbol = "⚡ "
 style = "bold fg:warn"
+format = "[$symbol($version )]($style)"
+
+[php]
+symbol = " "
+style = "bold fg:git"
 format = "[$symbol($version )]($style)"
 
 [package]

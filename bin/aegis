@@ -16,7 +16,7 @@ usage() {
 Usage:
   aegis theme <palette>   Switch active 24-bit color palette
   aegis list              List built-in palettes
-  aegis demo              Preview all 5 HUD operational states in your terminal
+  aegis demo              Preview all 4 HUD operational states in your terminal
 
 Available Palettes:
   - catppuccin_mocha (default)
@@ -29,7 +29,11 @@ EOF
 }
 
 cmd_list() {
-  current=$(grep -E '^palette\s*=' "$CONFIG_FILE" | sed -E 's/.*"([^"]+)".*/\1/' || echo "unknown")
+  if [ ! -f "$CONFIG_FILE" ]; then
+    echo -e "\033[1;31mConfig file not found: $CONFIG_FILE\033[0m" >&2
+    exit 1
+  fi
+  current=$(grep -E '^palette[[:space:]]*=' "$CONFIG_FILE" | sed -E "s/.*[\"']([^\"']+)[\"'].*/\1/" || echo "unknown")
   echo "Available Starship Aegis Palettes:"
   for p in "${PALETTES[@]}"; do
     if [ "$p" = "$current" ]; then
@@ -46,6 +50,10 @@ cmd_theme() {
     usage
     exit 1
   fi
+  if [ ! -f "$CONFIG_FILE" ]; then
+    echo -e "\033[1;31mConfig file not found: $CONFIG_FILE\033[0m" >&2
+    exit 1
+  fi
   local valid=0
   for p in "${PALETTES[@]}"; do
     [[ "$p" == "$target" ]] && valid=1 && break
@@ -57,9 +65,9 @@ cmd_theme() {
   fi
 
   if [[ "$OSTYPE" == "darwin"* ]]; then
-    sed -i '' -E "s/^palette = \".*\"/palette = \"${target}\"/" "$CONFIG_FILE"
+    sed -i '' -E "s/^palette[[:space:]]*=[[:space:]]*[\"'].*[\"']/palette = \"${target}\"/" "$CONFIG_FILE"
   else
-    sed -i -E "s/^palette = \".*\"/palette = \"${target}\"/" "$CONFIG_FILE"
+    sed -i -E "s/^palette[[:space:]]*=[[:space:]]*[\"'].*[\"']/palette = \"${target}\"/" "$CONFIG_FILE"
   fi
   echo -e "\033[1;32m✓ Switched Starship Aegis palette to:\033[0m \033[1;36m${target}\033[0m"
 }
