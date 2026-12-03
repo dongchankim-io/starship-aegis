@@ -26,19 +26,19 @@ Most terminal prompts force a painful compromise: either **bloated 1990s Powerli
 
 ```text
 # 1. Local Development (Repo-Root Underline + Live Git Diff Metrics + Runtime)
-╭─ 󰀵 donk@macbook ~/work/aegis-core/src/api  main [!2 +1 ⇡1] +48/-12  1.82.0      ⏱ 640ms  20:25:12
+╭─ 󰀵 donk @ macbook ~/work/aegis-core/src/api  main [ !2 +1 ⇡1 ] +48 -12  1.82.0  ⏱ 640ms  20:25:12
 ╰─ ❯ cargo test --workspace
 
 # 2. Remote SSH Server + Persistent Tmux Badge + Auto Internal IPv4 Disambiguation
-╭─ 󰕈 ubuntu@worker-us-east-04 󰣀 · 10.24.8.19  tmux /var/log/envoy 󰌾                        20:26:04
+╭─ 󰕈 ubuntu @ worker-us-east-04 󰣀 · 10.24.8.19  tmux /var/log/envoy 󰌾                      20:26:04
 ╰─ ❯ tail -f access.log
 
 # 3. Production Hostname Auto-Alert + Root Danger Escalation + Nested Shell Counter (↕2)
-╭─ 󱄛 root@prod-db-primary-01 󰣀 · 172.16.0.10 🚨 PROD ↕2 /etc/postgresql/16/main             20:27:19
+╭─ 󱄛 root @ prod-db-primary-01 󰣀 · 172.16.0.10 🚨 PROD ↕2 /etc/postgresql/16/main           20:27:19
 ╰─ 󰌆 ❯ systemctl reload postgresql
 
 # 4. Interactive Rebase Progress Pill + Signal & Exit-Code Decoder
-╭─ 󰀵 donk@macbook aegis-core (a1b2c3d 🏷 v2.1.0) REBASING 3/7 [⚡2]               ⏱ 4.12s  20:28:45
+╭─ 󰀵 donk @ macbook aegis-core (a1b2c3d 🏷 v2.1.0) REBASING 3/7 [ ⚡2 ]           ⏱ 4.12s  20:28:45
 ╰─ ✦1 ⚡ SIGKILL ❯
 ```
 

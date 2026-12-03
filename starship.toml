@@ -24,7 +24,7 @@ format = """
 [](fg:surface)\
 $os\
 $username\
-[@](fg:muted bg:surface)\
+[ @ ](fg:subtext bg:surface)\
 $hostname\
 $localip\
 [](fg:surface) \
